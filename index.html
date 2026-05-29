@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>VERTEX MEDIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ─── RUDAW-STYLE KURDISH FONT STACK ─── */
+        @font-face {
+            font-family: 'KurdishUI';
+            src: local('Rudaw'), local('K24'), local('Speda'),
+                local('Noto Naskh Arabic'), local('Traditional Arabic'),
+                local('Arial Unicode MS');
+            font-weight: normal;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --g1: #FFD700;
+            --g2: #FFF0A0;
+            --g3: #DAA520;
+            --g4: #B8860B;
+            --gold: linear-gradient(135deg, #5a4400 0%, #DAA520 18%, #FFD700 38%, #FFF5C0 52%, #FFD700 68%, #B8860B 84%, #5a4400 100%);
+            --gold3: linear-gradient(180deg, #FFD700, #B8860B);
+            --bk: #000;
+            --dk: #080808;
+            --dk2: #0e0e0e;
+            --dk3: #161616;
+            --wh: #fff;
+            --fkurd: 'Noto Sans Arabic', 'Noto Naskh Arabic', 'Traditional Arabic', 'Arial Unicode MS', sans-serif;
+            --fkurd-serif: 'Noto Naskh Arabic', 'Noto Sans Arabic', serif;
+            --flogo: 'Bebas Neue', cursive;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden
+        }
+
+        body {
+            background: var(--bk);
+            color: var(--wh);
+            font-family: var(--fkurd);
+            font-size: 16px;
+            line-height: 1.8;
+            cursor: none;
+            overflow-x: hidden;
+            direction: rtl
+        }
+
+        /* ─── CURSOR (desktop only) ─── */
+        #cur,
+        #cur2 {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%)
+        }
+
+        #cur {
+            width: 8px;
+            height: 8px;
+            background: var(--g1);
+            transition: width .05s, height .05s
+        }
+
+        #cur2 {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 215, 0, .4);
+            background: transparent;
+            transition: all .15s
+        }
+
+        @media(hover:none) {
+
+            #cur,
+            #cur2 {
+                display: none
+            }
+        }
+
+        /* ─── GOLD ANIMATION ─── */
+        @keyframes gshift {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes rspin {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg)
+            }
+        }
+
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-16px)
+            }
+        }
+
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(45deg)
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(50deg)
+            }
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .2
+            }
+        }
+
+        @keyframes logofloat {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        @keyframes parfloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh)
+            }
+
+            10% {
+                opacity: .5
+            }
+
+            90% {
+                opacity: .5
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px)
+            }
+        }
+
+        @keyframes mq {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @keyframes sline {
+
+            0%,
+            100% {
+                transform: scaleY(1);
+                opacity: 1
+            }
+
+            50% {
+                transform: scaleY(.5);
+                opacity: .3
+            }
+        }
+
+        /* ─── PARTICLES ─── */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden
+        }
+
+        .par {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--g1);
+            border-radius: 50%;
+            animation: parfloat linear infinite;
+            opacity: 0
+        }
+
+        /* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+        #nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            padding: 20px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all .4s;
+            direction: rtl;
+        }
+
+        #nav.stuck {
+            padding: 12px 48px;
+            background: rgba(0, 0, 0, .92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 215, 0, .1);
+        }
+
+        .nlogo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none
+        }
+
+        .nlogo-img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, .4))
+        }
+
+        .nlogo-text {
+            font-family: var(--flogo);
+            font-size: 22px;
+            letter-spacing: 4px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% auto;
+            animation: gshift 6s linear infinite
+        }
+
+        /* Desktop links */
+        .nlinks {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center
+        }
+
+        .nlinks a {
+            color: rgba(255, 255, 255, .55);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: var(--fkurd);
+            transition: color .3s;
+            position: relative;
+        }
+
+        .nlinks a:hover {
+            color: var(--g1)
+        }
+
+        .nlinks a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            left: 0;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .3s
+        }
+
+        .nlinks a:hover::after {
+            transform: scaleX(1)
+        }
+
+        .ncta {
+            padding: 10px 24px;
+            border: 1px solid rgba(255, 215, 0, .35);
+            color: var(--g1) !important;
+            font-size: 12px !important;
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            transition: all .3s !important;
+        }
+
+        .ncta:hover {
+            background: var(--gold3);
+            color: var(--bk) !important;
+            -webkit-text-fill-color: var(--bk) !important;
+            border-color: transparent !important
+        }
+
+        .ncta::after {
+            display: none !important
+        }
+
+        /* Hamburger */
+        .ham {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid rgba(255, 215, 0, .25);
+            transition: border-color .3s;
+        }
+
+        .ham:hover {
+            border-color: rgba(255, 215, 0, .6)
+        }
+
+        .ham span {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background: var(--g1);
+            transition: all .35s;
+            transform-origin: center
+        }
+
+        .ham.open span:nth-child(1) {
+            transform: translateY(6.5px) rotate(45deg)
+        }
+
+        .ham.open span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0)
+        }
+
+        .ham.open span:nth-child(3) {
+            transform: translateY(-6.5px) rotate(-45deg)
+        }
+
+        /* Mobile drawer */
+        .mob-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, .97);
+            z-index: 199;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .35s;
+            direction: rtl;
+        }
+
+        .mob-menu.open {
+            opacity: 1;
+            pointer-events: all
+        }
+
+        .mob-menu a {
+            font-family: var(--fkurd);
+            font-size: 22px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, .7);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color .3s;
+        }
+
+        .mob-menu a:hover {
+            color: var(--g1)
+        }
+
+        .mob-menu .mcta {
+            margin-top: 8px;
+            padding: 14px 40px;
+            background: var(--gold3);
+            color: var(--bk) !important;
+            font-size: 15px;
+            font-weight: 800;
+            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+        }
+
+        /* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+        #hero {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 80px 24px 60px;
+        }
+
+        .hgrid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 215, 0, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 215, 0, .04) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent)
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none
+        }
+
+        .orb1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(218, 165, 32, .14), transparent 70%);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float1 8s ease-in-out infinite
+        }
+
+        .orb2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 215, 0, .07), transparent 70%);
+            top: 40%;
+            left: -60px;
+            animation: float2 11s ease-in-out infinite
+        }
+
+        .orb3 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(184, 134, 11, .08), transparent 70%);
+            bottom: 15%;
+            right: -40px
+        }
+
+        .ring-wrap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            pointer-events: none
+        }
+
+        .rring {
+            position: absolute;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%)
+        }
+
+        .rr1 {
+            width: 650px;
+            height: 650px;
+            border: 1px solid rgba(255, 215, 0, .05);
+            animation: rspin 40s linear infinite
+        }
+
+        .rr2 {
+            width: 480px;
+            height: 480px;
+            border: 1px solid rgba(255, 215, 0, .08);
+            border-top-color: rgba(255, 215, 0, .28);
+            animation: rspin 25s linear infinite reverse
+        }
+
+        .rr3 {
+            width: 330px;
+            height: 330px;
+            border: 1px solid rgba(255, 215, 0, .05);
+            border-right-color: rgba(255, 215, 0, .2);
+            animation: rspin 18s linear infinite
+        }
+
+        .rr4 {
+            width: 200px;
+            height: 200px;
+            border: 1px solid rgba(255, 215, 0, .12);
+            animation: rspin 12s linear infinite reverse
+        }
+
+        .rring::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--g1);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--g1)
+        }
+
+        .rr1::after {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%)
+        }
+
+        .rr2::after {
+            bottom: 0;
+            right: 0
+        }
+
+        .rr3::after {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%)
+        }
+
+        .cube-wrap {
+            position: absolute;
+            top: 14%;
+            left: 6%;
+            width: 90px;
+            height: 90px;
+            perspective: 350px;
+            animation: float1 7s ease-in-out infinite
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: cubespin 14s linear infinite
+        }
+
+        @keyframes cubespin {
+            to {
+                transform: rotateX(360deg) rotateY(240deg)
+            }
+        }
+
+        .cface {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border: 1px solid rgba(255, 215, 0, .18);
+            background: rgba(255, 215, 0, .02)
+        }
+
+        .cf1 {
+            transform: rotateY(0deg) translateZ(45px)
+        }
+
+        .cf2 {
+            transform: rotateY(90deg) translateZ(45px)
+        }
+
+        .cf3 {
+            transform: rotateY(180deg) translateZ(45px)
+        }
+
+        .cf4 {
+            transform: rotateY(-90deg) translateZ(45px)
+        }
+
+        .cf5 {
+            transform: rotateX(90deg) translateZ(45px)
+        }
+
+        .cf6 {
+            transform: rotateX(-90deg) translateZ(45px)
+        }
+
+        .diamond-wrap {
+            position: absolute;
+            bottom: 20%;
+            right: 5%;
+            animation: float2 8s ease-in-out infinite
+        }
+
+        .diamond {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 215, 0, .04);
+            border: 1px solid rgba(255, 215, 0, .25);
+            transform: rotate(45deg)
+        }
+
+        .diamond::before {
+            content: '';
+            position: absolute;
+            inset: 7px;
+            background: rgba(255, 215, 0, .03);
+            border: 1px solid rgba(255, 215, 0, .1)
+        }
+
+        .hero-logo-big {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px;
+            height: 340px;
+            object-fit: contain;
+            opacity: .05;
+            filter: blur(3px);
+            pointer-events: none;
+            animation: logofloat 5s ease-in-out infinite
+        }
+
+        .cm {
+            position: absolute;
+            width: 44px;
+            height: 44px
+        }
+
+        .cm::before,
+        .cm::after {
+            content: '';
+            position: absolute;
+            background: var(--gold)
+        }
+
+        .cm::before {
+            width: 100%;
+            height: 1px
+        }
+
+        .cm::after {
+            height: 100%;
+            width: 1px
+        }
+
+        .cm-tl {
+            top: 44px;
+            right: 48px
+        }
+
+        .cm-tl::before {
+            top: 0;
+            right: 0
+        }
+
+        .cm-tl::after {
+            top: 0;
+            right: 0
+        }
+
+        .cm-tr {
+            top: 44px;
+            left: 48px
+        }
+
+        .cm-tr::before {
+            top: 0;
+            left: 0
+        }
+
+        .cm-tr::after {
+            top: 0;
+            left: 0
+        }
+
+        .cm-bl {
+            bottom: 44px;
+            right: 48px
+        }
+
+        .cm-bl::before {
+            bottom: 0;
+            right: 0
+        }
+
+        .cm-bl::after {
+            bottom: 0;
+            right: 0
+        }
+
+        .cm-br {
+            bottom: 44px;
+            left: 48px
+        }
+
+        .cm-br::before {
+            bottom: 0;
+            left: 0
+        }
+
+        .cm-br::after {
+            bottom: 0;
+            left: 0
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+            max-width: 920px
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            border: 1px solid rgba(255, 215, 0, .2);
+            font-size: 12px;
+            color: rgba(255, 215, 0, .65);
+            margin-bottom: 28px;
+            position: relative;
+            opacity: 0;
+            animation: fadeUp 1s ease .2s forwards;
+            font-family: var(--fkurd);
+            font-weight: 500;
+        }
+
+        .hero-badge::before,
+        .hero-badge::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--g1);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--g1)
+        }
+
+        .hero-badge::before {
+            top: -2px;
+            right: -2px
+        }
+
+        .hero-badge::after {
+            bottom: -2px;
+            left: -2px
+        }
+
+        .bdot {
+            width: 6px;
+            height: 6px;
+            background: var(--g1);
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+            box-shadow: 0 0 8px var(--g1);
+            flex-shrink: 0
+        }
+
+        .hero-logo-center {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin: 0 auto 20px;
+            display: block;
+            filter: drop-shadow(0 0 28px rgba(255, 215, 0, .5));
+            animation: logofloat 4s ease-in-out infinite, fadeUp 1.2s ease .3s both;
+        }
+
+        .hero-tagline {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: rgba(255, 215, 0, .5);
+            font-weight: 500;
+            margin-bottom: 14px;
+            opacity: 0;
+            animation: fadeUp 1s ease .4s forwards;
+            font-family: var(--fkurd);
+        }
+
+        .hero-h1 {
+            font-family: var(--fkurd);
+            font-size: clamp(38px, 8vw, 110px);
+            line-height: 1.05;
+            font-weight: 900;
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1.2s cubic-bezier(.22, 1, .36, 1) .5s forwards;
+        }
+
+        .h1l1 {
+            display: block;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% auto;
+            animation: gshift 5s linear infinite;
+            font-family: var(--flogo);
+            letter-spacing: 6px;
+            font-size: clamp(44px, 9vw, 120px);
+        }
+
+        .h1l2 {
+            display: block;
+            font-family: var(--fkurd);
+            font-size: .55em;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, .14);
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .h1l3 {
+            display: block;
+            font-size: .35em;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% auto;
+            animation: gshift 5s linear infinite 1s;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-family: var(--fkurd);
+            margin-top: 6px;
+        }
+
+        .hero-desc {
+            font-size: clamp(14px, 2.2vw, 17px);
+            color: rgba(255, 255, 255, .42);
+            line-height: 2;
+            max-width: 560px;
+            margin: 0 auto 40px;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeUp 1s ease .9s forwards;
+            font-family: var(--fkurd);
+        }
+
+        .hero-desc em {
+            color: rgba(255, 215, 0, .7);
+            font-style: normal;
+            font-weight: 600
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.1s forwards;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 36px;
+            background: var(--gold3);
+            color: var(--bk);
+            font-size: 13px;
+            font-weight: 800;
+            font-family: var(--fkurd);
+            text-decoration: none;
+            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+            transition: transform .3s, box-shadow .3s;
+            white-space: nowrap;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, .3)
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 36px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            color: rgba(255, 255, 255, .5);
+            font-size: 13px;
+            font-family: var(--fkurd);
+            text-decoration: none;
+            transition: all .3s;
+            white-space: nowrap;
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(255, 215, 0, .4);
+            color: var(--g1)
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.5s forwards;
+        }
+
+        .hst {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: rgba(255, 215, 0, .3);
+            font-family: var(--fkurd)
+        }
+
+        .hsl {
+            width: 1px;
+            height: 44px;
+            background: linear-gradient(to bottom, rgba(255, 215, 0, .5), transparent);
+            animation: sline 2s ease-in-out infinite
+        }
+
+        /* ══════════════════════════════
+   MARQUEE
+══════════════════════════════ */
+        .mq {
+            overflow: hidden;
+            background: var(--gold3);
+            padding: 13px 0;
+            position: relative;
+            z-index: 2
+        }
+
+        .mq-track {
+            display: flex;
+            animation: mq 26s linear infinite
+        }
+
+        .mqi {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 0 18px;
+            white-space: nowrap;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            color: var(--bk);
+            font-family: var(--fkurd);
+        }
+
+        .mqi span {
+            width: 4px;
+            height: 4px;
+            background: rgba(0, 0, 0, .3);
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+
+        /* ══════════════════════════════
+   SHARED SECTION STYLES
+══════════════════════════════ */
+        section {
+            position: relative;
+            z-index: 2
+        }
+
+        .sec-in {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 48px
+        }
+
+        .gsep {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, .2), transparent);
+            position: relative;
+            z-index: 2
+        }
+
+        .sl {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: rgba(255, 215, 0, .55);
+            font-weight: 700;
+            margin-bottom: 14px;
+            font-family: var(--fkurd);
+        }
+
+        .sl::before {
+            content: '';
+            display: block;
+            width: 22px;
+            height: 1px;
+            background: var(--gold)
+        }
+
+        .stitle {
+            font-family: var(--fkurd);
+            font-size: clamp(34px, 5vw, 76px);
+            line-height: 1.1;
+            font-weight: 900;
+        }
+
+        .stitle .g {
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% auto;
+            animation: gshift 5s linear infinite;
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(44px);
+            transition: opacity .85s cubic-bezier(.22, 1, .36, 1), transform .85s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .rv.on {
+            opacity: 1;
+            transform: none
+        }
+
+        .rv.d1 {
+            transition-delay: .1s
+        }
+
+        .rv.d2 {
+            transition-delay: .2s
+        }
+
+        .rv.d3 {
+            transition-delay: .3s
+        }
+
+        .rv.d4 {
+            transition-delay: .4s
+        }
+
+        /* ══════════════════════════════
+   ABOUT
+══════════════════════════════ */
+        #about {
+            padding: 120px 0;
+            background: linear-gradient(to bottom, var(--bk), var(--dk))
+        }
+
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center
+        }
+
+        .abox-main {
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dk2);
+            border: 1px solid rgba(255, 215, 0, .08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .abox-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, .07), transparent 70%)
+        }
+
+        .about-logo {
+            width: 240px;
+            height: 240px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 44px rgba(255, 215, 0, .32));
+            animation: logofloat 5s ease-in-out infinite;
+            position: relative;
+            z-index: 1
+        }
+
+        .astat {
+            position: absolute;
+            padding: 18px 24px;
+            background: var(--dk3);
+            border: 1px solid rgba(255, 215, 0, .2)
+        }
+
+        .as1 {
+            bottom: -14px;
+            left: -20px;
+            width: 164px
+        }
+
+        .as2 {
+            top: 32px;
+            left: -20px;
+            width: 154px
+        }
+
+        .astat .n {
+            font-family: var(--flogo);
+            font-size: 48px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            background-size: 300% auto;
+            animation: gshift 5s linear infinite;
+        }
+
+        .astat .l {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .35);
+            margin-top: 2px;
+            font-family: var(--fkurd)
+        }
+
+        .astat .bar {
+            height: 2px;
+            margin-top: 10px;
+            background: var(--gold3)
+        }
+
+        .about-right p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, .45);
+            line-height: 2.1;
+            margin-bottom: 16px;
+            font-weight: 400;
+            font-family: var(--fkurd);
+        }
+
+        .about-right em {
+            color: rgba(255, 215, 0, .7);
+            font-style: normal;
+            font-weight: 700
+        }
+
+        .apills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 28px
+        }
+
+        .apill {
+            padding: 8px 18px;
+            border: 1px solid rgba(255, 215, 0, .14);
+            font-size: 12px;
+            color: rgba(255, 255, 255, .4);
+            transition: all .3s;
+            font-family: var(--fkurd);
+            clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+        }
+
+        .apill:hover {
+            border-color: rgba(255, 215, 0, .5);
+            color: var(--g1);
+            background: rgba(255, 215, 0, .04)
+        }
+
+        /* ══════════════════════════════
+   SERVICES
+══════════════════════════════ */
+        #services {
+            padding: 120px 0;
+            background: var(--dk);
+            position: relative;
+            overflow: hidden
+        }
+
+        .svs-bg-txt {
+            position: absolute;
+            inset: 0;
+            font-family: var(--flogo);
+            font-size: 300px;
+            color: rgba(255, 215, 0, .018);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 30px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .svs-head {
+            text-align: center;
+            max-width: 580px;
+            margin: 0 auto 72px
+        }
+
+        .svs-head p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, .35);
+            line-height: 1.9;
+            margin-top: 16px;
+            font-family: var(--fkurd)
+        }
+
+        .svs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px
+        }
+
+        .sv {
+            background: var(--bk);
+            padding: 44px 36px;
+            border: 1px solid rgba(255, 215, 0, .05);
+            position: relative;
+            overflow: hidden;
+            transition: all .4s cubic-bezier(.22, 1, .36, 1);
+            cursor: none;
+        }
+
+        .sv::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background: var(--gold3);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .5s;
+        }
+
+        .sv::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, rgba(255, 215, 0, .04), transparent);
+            opacity: 0;
+            transition: opacity .4s
+        }
+
+        .sv:hover::before {
+            transform: scaleX(1)
+        }
+
+        .sv:hover::after {
+            opacity: 1
+        }
+
+        .sv:hover {
+            border-color: rgba(255, 215, 0, .18);
+            transform: translateY(-5px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, .5)
+        }
+
+        .sv-num {
+            font-family: var(--flogo);
+            font-size: 80px;
+            line-height: .85;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: .12;
+            margin-bottom: -16px;
+            background-size: 300% auto;
+            animation: gshift 5s linear infinite
+        }
+
+        .sv-icon {
+            font-size: 32px;
+            margin-bottom: 18px
+        }
+
+        .sv-name {
+            font-family: var(--fkurd);
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--wh);
+            margin-bottom: 11px;
+            line-height: 1.4
+        }
+
+        .sv-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .38);
+            line-height: 2;
+            font-family: var(--fkurd)
+        }
+
+        .sv-arrow {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255, 215, 0, .15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: rgba(255, 215, 0, .4);
+            transition: all .3s;
+            clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%)
+        }
+
+        .sv:hover .sv-arrow {
+            background: var(--gold3);
+            color: var(--bk);
+            border-color: transparent
+        }
+
+        /* ══════════════════════════════
+   WORK
+══════════════════════════════ */
+        #work {
+            padding: 120px 0;
+            background: linear-gradient(to bottom, var(--dk), var(--bk))
+        }
+
+        .work-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 52px;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: 1.65fr 1fr 1fr;
+            grid-template-rows: 290px 290px;
+            gap: 3px
+        }
+
+        .wi {
+            position: relative;
+            overflow: hidden;
+            cursor: none;
+            background: var(--dk2)
+        }
+
+        .wi-1 {
+            grid-row: span 2
+        }
+
+        .wi-bg {
+            position: absolute;
+            inset: 0;
+            transition: transform .7s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .wi:hover .wi-bg {
+            transform: scale(1.07)
+        }
+
+        .wi-info {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            padding: 24px;
+            background: linear-gradient(to top, rgba(0, 0, 0, .95), rgba(0, 0, 0, .4) 60%, transparent)
+        }
+
+        .wi-tag {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: rgba(255, 215, 0, .6);
+            margin-bottom: 5px;
+            font-family: var(--fkurd)
+        }
+
+        .wi-name {
+            font-family: var(--fkurd);
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--wh)
+        }
+
+        .wi-ov {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 215, 0, .92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity .32s;
+            gap: 6px
+        }
+
+        .wi:hover .wi-ov {
+            opacity: 1
+        }
+
+        .wi-ov i {
+            font-size: 26px;
+            color: var(--bk)
+        }
+
+        .wi-ov span {
+            font-family: var(--fkurd);
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--bk)
+        }
+
+        .p1 {
+            background: radial-gradient(ellipse 70% 60% at 35% 40%, rgba(255, 215, 0, .2), rgba(218, 165, 32, .07) 50%, transparent), linear-gradient(135deg, #060400, #120f00, #030200)
+        }
+
+        .p2 {
+            background: repeating-linear-gradient(45deg, #0a0800, #0a0800 18px, #0d0b00 18px, #0d0b00 19px)
+        }
+
+        .p3 {
+            background: radial-gradient(circle at 60% 50%, rgba(255, 215, 0, .12), transparent 70%), linear-gradient(180deg, #0a0900, #000)
+        }
+
+        .p4 {
+            background: linear-gradient(135deg, #090800, rgba(255, 215, 0, .06) 50%, #0a0800)
+        }
+
+        .p5 {
+            background: radial-gradient(ellipse at top, rgba(255, 215, 0, .14), transparent 60%), linear-gradient(#0d0b00, #000)
+        }
+
+        /* ══════════════════════════════
+   NUMBERS
+══════════════════════════════ */
+        #numbers {
+            background: var(--bk)
+        }
+
+        .nums-wrap {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid rgba(255, 215, 0, .08);
+            border-bottom: 1px solid rgba(255, 215, 0, .08)
+        }
+
+        .ni {
+            padding: 60px 28px;
+            text-align: center;
+            border-left: 1px solid rgba(255, 215, 0, .06);
+            position: relative;
+            overflow: hidden;
+            transition: background .4s
+        }
+
+        .ni:first-child {
+            border-left: none
+        }
+
+        .ni:hover {
+            background: rgba(255, 215, 0, .02)
+        }
+
+        .ni::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background: var(--gold3);
+            transform: scaleX(0);
+            transition: transform .5s
+        }
+
+        .ni:hover::after {
+            transform: scaleX(1)
+        }
+
+        .ni-n {
+            font-family: var(--flogo);
+            font-size: 76px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            background-size: 300% auto;
+            animation: gshift 5s linear infinite
+        }
+
+        .ni-l {
+            font-size: 12px;
+            color: rgba(255, 255, 255, .28);
+            margin-top: 8px;
+            font-family: var(--fkurd)
+        }
+
+        /* ══════════════════════════════
+   PROCESS
+══════════════════════════════ */
+        #process {
+            padding: 120px 0;
+            background: linear-gradient(to bottom, var(--bk), var(--dk2))
+        }
+
+        .proc-head {
+            text-align: center;
+            max-width: 580px;
+            margin: 0 auto 80px
+        }
+
+        .proc-head p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, .35);
+            margin-top: 16px;
+            line-height: 1.9;
+            font-family: var(--fkurd)
+        }
+
+        .proc-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            position: relative
+        }
+
+        .proc-line {
+            position: absolute;
+            top: 34px;
+            right: 12.5%;
+            left: 12.5%;
+            height: 1px;
+            background: linear-gradient(270deg, rgba(255, 215, 0, .2), rgba(255, 215, 0, .04), rgba(255, 215, 0, .2))
+        }
+
+        .ps {
+            padding: 0 22px;
+            text-align: center;
+            position: relative
+        }
+
+        .ps-dot {
+            width: 68px;
+            height: 68px;
+            border: 1px solid rgba(255, 215, 0, .25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 26px;
+            background: var(--bk);
+            position: relative;
+            z-index: 1;
+            transition: all .4s
+        }
+
+        .ps-dot::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, .07);
+            transition: all .4s
+        }
+
+        .ps:hover .ps-dot {
+            background: var(--gold3);
+            border-color: transparent;
+            box-shadow: 0 0 36px rgba(255, 215, 0, .32)
+        }
+
+        .ps-num {
+            font-family: var(--flogo);
+            font-size: 22px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .ps:hover .ps-num {
+            -webkit-text-fill-color: var(--bk)
+        }
+
+        .ps-title {
+            font-family: var(--fkurd);
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--wh)
+        }
+
+        .ps-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .35);
+            line-height: 2;
+            font-family: var(--fkurd)
+        }
+
+        /* ══════════════════════════════
+   TESTIMONIALS
+══════════════════════════════ */
+        #testi {
+            padding: 120px 0;
+            background: var(--dk2);
+            position: relative
+        }
+
+        #testi::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, .2), transparent)
+        }
+
+        #testi::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, .2), transparent)
+        }
+
+        .testi-head {
+            margin-bottom: 64px
+        }
+
+        .tgrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .tc {
+            padding: 38px;
+            border: 1px solid rgba(255, 215, 0, .08);
+            background: var(--bk);
+            position: relative;
+            overflow: hidden;
+            transition: all .4s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .tc:hover {
+            border-color: rgba(255, 215, 0, .24);
+            transform: translateY(-7px);
+            box-shadow: 0 36px 72px rgba(0, 0, 0, .5)
+        }
+
+        .tc-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 14px;
+            flex-direction: row-reverse
+        }
+
+        .tc-stars span {
+            font-size: 14px;
+            color: var(--g1);
+            text-shadow: 0 0 8px rgba(255, 215, 0, .4)
+        }
+
+        .tc-text {
+            font-size: 14px;
+            line-height: 2.1;
+            color: rgba(255, 255, 255, .5);
+            margin-bottom: 26px;
+            font-family: var(--fkurd);
+            font-weight: 400
+        }
+
+        .tc-author {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .tc-av {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--flogo);
+            font-size: 16px;
+            color: var(--bk);
+            flex-shrink: 0
+        }
+
+        .tc-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--wh);
+            font-family: var(--fkurd)
+        }
+
+        .tc-role {
+            font-size: 11px;
+            color: rgba(255, 215, 0, .5);
+            margin-top: 2px;
+            font-family: var(--fkurd)
+        }
+
+        /* ══════════════════════════════
+   CTA
+══════════════════════════════ */
+        #cta {
+            padding: 150px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--bk)
+        }
+
+        .cta-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(218, 165, 32, .07), transparent 70%)
+        }
+
+        .cta-top,
+        .cta-bot {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, .25), transparent)
+        }
+
+        .cta-top {
+            top: 0
+        }
+
+        .cta-bot {
+            bottom: 0
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 1
+        }
+
+        .cta-h {
+            font-family: var(--fkurd);
+            font-size: clamp(44px, 7.5vw, 116px);
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        .cta-h .l1 {
+            display: block;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% auto;
+            animation: gshift 5s linear infinite
+        }
+
+        .cta-h .l2 {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(243, 237, 237, .5)
+        }
+
+        .cta-sub {
+            font-size: 16px;
+            color: rgba(255, 255, 255, .35);
+            max-width: 460px;
+            margin: 0 auto 44px;
+            line-height: 2;
+            font-family: var(--fkurd)
+        }
+
+        .cta-form {
+            display: inline-flex;
+            align-items: stretch;
+            border: 1px solid rgba(255, 215, 0, .18);
+            margin-bottom: 32px;
+            overflow: hidden;
+            max-width: 520px;
+            width: 100%;
+        }
+
+        .cta-form input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--wh);
+            font-family: var(--fkurd);
+            font-size: 14px;
+            padding: 16px 24px;
+            flex: 1;
+            min-width: 0;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .cta-form input::placeholder {
+            color: rgba(255, 255, 255, .22)
+        }
+
+        .cta-form button {
+            padding: 16px 28px;
+            background: var(--gold3);
+            color: var(--bk);
+            border: none;
+            font-family: var(--fkurd);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: opacity .2s;
+        }
+
+        .cta-form button:hover {
+            opacity: .85
+        }
+
+        .cta-contacts {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, .25);
+            flex-wrap: wrap;
+            font-family: var(--fkurd);
+        }
+
+        .cta-contacts a {
+            color: rgba(255, 215, 0, .55);
+            text-decoration: none;
+            transition: color .3s;
+            direction: ltr
+        }
+
+        .cta-contacts a:hover {
+            color: var(--g1)
+        }
+
+        /* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+        footer {
+            background: var(--dk2);
+            border-top: 1px solid rgba(255, 215, 0, .08);
+            padding: 60px 48px 36px;
+            position: relative;
+            z-index: 2
+        }
+
+        .foot-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 52px;
+            padding-bottom: 44px;
+            border-bottom: 1px solid rgba(255, 255, 255, .04);
+            margin-bottom: 24px
+        }
+
+        .foot-logo-img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 14px rgba(255, 215, 0, .28))
+        }
+
+        .foot-logo-txt {
+            font-family: var(--flogo);
+            font-size: 24px;
+            letter-spacing: 4px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% auto;
+            animation: gshift 6s linear infinite;
+            display: block;
+            margin-bottom: 12px
+        }
+
+        .foot-brand p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .28);
+            line-height: 1.9;
+            max-width: 240px;
+            font-family: var(--fkurd)
+        }
+
+        .foot-col h4 {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: rgba(255, 215, 0, .4);
+            margin-bottom: 18px;
+            font-family: var(--fkurd);
+            font-weight: 700
+        }
+
+        .foot-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px
+        }
+
+        .foot-col a {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .32);
+            text-decoration: none;
+            transition: color .3s;
+            font-family: var(--fkurd)
+        }
+
+        .foot-col a:hover {
+            color: rgba(255, 215, 0, .7)
+        }
+
+        .foot-bot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .foot-copy {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .18);
+            font-family: var(--fkurd)
+        }
+
+        .fsocials {
+            display: flex;
+            gap: 10px
+        }
+
+        .fso {
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(255, 215, 0, .12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, .3);
+            text-decoration: none;
+            transition: all .3s;
+            clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%)
+        }
+
+        .fso:hover {
+            border-color: rgba(255, 215, 0, .4);
+            color: var(--g1);
+            background: rgba(255, 215, 0, .05)
+        }
+
+        /* ══════════════════════════════
+   RESPONSIVE — TABLET (≤960px)
+══════════════════════════════ */
+        @media(max-width:960px) {
+            .sec-in {
+                padding: 0 32px
+            }
+
+            footer {
+                padding: 48px 32px 28px
+            }
+
+            #nav {
+                padding: 16px 32px
+            }
+
+            #nav.stuck {
+                padding: 10px 32px
+            }
+
+            .about-wrap {
+                grid-template-columns: 1fr;
+                gap: 44px
+            }
+
+            .abox-main {
+                height: 340px
+            }
+
+            .as1,
+            .as2 {
+                display: none
+            }
+
+            .svs-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 240px 240px 240px
+            }
+
+            .wi-1 {
+                grid-row: span 1
+            }
+
+            .nums-wrap {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .ni {
+                padding: 44px 20px
+            }
+
+            .proc-steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px
+            }
+
+            .proc-line {
+                display: none
+            }
+
+            .tgrid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .foot-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 36px
+            }
+
+            .cube-wrap,
+            .diamond-wrap {
+                display: none
+            }
+
+            .cm {
+                display: none
+            }
+        }
+
+        /* ══════════════════════════════
+   RESPONSIVE — MOBILE (≤640px)
+══════════════════════════════ */
+        @media(max-width:640px) {
+
+            /* Nav */
+            #nav {
+                padding: 14px 20px
+            }
+
+            #nav.stuck {
+                padding: 10px 20px
+            }
+
+            .nlinks {
+                display: none
+            }
+
+            .ham {
+                display: flex
+            }
+
+            .sec-in {
+                padding: 0 20px
+            }
+
+            /* Hero */
+            #hero {
+                padding: 70px 20px 55px;
+                min-height: 100svh
+            }
+
+            .hero-logo-big,
+            .rr1,
+            .rr2,
+            .rr3,
+            .rr4,
+            .ring-wrap {
+                display: none
+            }
+
+            .hero-logo-center {
+                width: 86px;
+                height: 86px
+            }
+
+            .hero-badge {
+                font-size: 10px;
+                padding: 7px 14px
+            }
+
+            .h1l1 {
+                font-size: clamp(36px, 11vw, 56px);
+                letter-spacing: 3px
+            }
+
+            .h1l2 {
+                font-size: clamp(14px, 4.5vw, 20px);
+                letter-spacing: 1px
+            }
+
+            .h1l3 {
+                font-size: clamp(12px, 3.5vw, 16px)
+            }
+
+            .hero-desc {
+                font-size: 14px;
+                margin-bottom: 32px
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                gap: 12px;
+                width: 100%
+            }
+
+            .btn-gold,
+            .btn-ghost {
+                width: 100%;
+                justify-content: center;
+                padding: 15px 28px
+            }
+
+            .hero-scroll {
+                display: none
+            }
+
+            .cm {
+                display: none
+            }
+
+            .orb1 {
+                width: 260px;
+                height: 260px
+            }
+
+            .orb2,
+            .orb3 {
+                display: none
+            }
+
+            /* Sections padding */
+            #about,
+            #services,
+            #work,
+            #process,
+            #testi,
+            #cta {
+                padding: 80px 0
+            }
+
+            /* About */
+            .about-wrap {
+                grid-template-columns: 1fr;
+                gap: 36px
+            }
+
+            .abox-main {
+                height: 280px
+            }
+
+            .about-logo {
+                width: 160px;
+                height: 160px
+            }
+
+            .stitle {
+                font-size: clamp(30px, 8vw, 48px)
+            }
+
+            .apills {
+                gap: 8px
+            }
+
+            .apill {
+                font-size: 11px;
+                padding: 7px 14px
+            }
+
+            /* Services */
+            .svs-grid {
+                grid-template-columns: 1fr
+            }
+
+            .sv {
+                padding: 36px 28px
+            }
+
+            .svs-bg-txt {
+                display: none
+            }
+
+            /* Work */
+            .work-grid {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .wi {
+                height: 220px
+            }
+
+            .wi-1 {
+                height: 260px
+            }
+
+            /* Numbers */
+            .nums-wrap {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .ni {
+                padding: 40px 16px
+            }
+
+            .ni-n {
+                font-size: 58px
+            }
+
+            .ni-l {
+                font-size: 11px
+            }
+
+            /* Process */
+            .proc-steps {
+                grid-template-columns: 1fr;
+                gap: 24px
+            }
+
+            .proc-line {
+                display: none
+            }
+
+            .ps {
+                padding: 0 16px
+            }
+
+            /* Testimonials */
+            .tgrid {
+                grid-template-columns: 1fr
+            }
+
+            .tc {
+                padding: 32px 24px
+            }
+
+            /* CTA */
+            .cta-h {
+                font-size: clamp(40px, 10vw, 72px)
+            }
+
+            .cta-form {
+                flex-direction: column;
+                max-width: 100%
+            }
+
+            .cta-form input {
+                padding: 16px 20px;
+                width: 100%
+            }
+
+            .cta-form button {
+                padding: 15px 20px;
+                width: 100%
+            }
+
+            .cta-sub {
+                font-size: 15px
+            }
+
+            .cta-contacts {
+                flex-direction: column;
+                gap: 10px
+            }
+
+            /* Footer */
+            footer {
+                padding: 44px 20px 28px
+            }
+
+            .foot-top {
+                grid-template-columns: 1fr;
+                gap: 28px
+            }
+
+            .foot-bot {
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 16px
+            }
+
+            .foot-copy {
+                font-size: 10px
+            }
+
+
+            .mqi {
+                font-size: 10px;
+                gap: 14px;
+                padding: 0 14px
+            }
+        }
+
+        /* ══════════════════════════════
+   EXTRA SMALL (≤380px)
+══════════════════════════════ */
+        @media(max-width:380px) {
+            .h1l1 {
+                font-size: 32px
+            }
+
+            .hero-logo-center {
+                width: 32px;
+                height: 72px
+            }
+
+            .nlogo-text {
+                font-size: 18px
+            }
+
+            .nlogo-img {
+                width: 36px;
+                height: 36px
+            }
+
+            .ni-n {
+                font-size: 48px
+            }
+
+            .stitle {
+                font-size: 28px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cur"></div>
+    <div id="cur2"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mob-menu" id="mobMenu">
+        <a href="#about" onclick="closeMob()">دەربارەی مە</a>
+        <a href="#services" onclick="closeMob()">خزمەتگوزاری</a>
+        <!-- <a href="#work" onclick="closeMob()">کارێن مە</a> -->
+        <a href="#process" onclick="closeMob()">قۆناغێن کارکرنێ</a>
+        <a href="#cta" class="mcta" onclick="closeMob()">دەستپێکرنا پرۆژەیەکێ</a>
+    </div>
+
+    <!-- NAV -->
+    <nav id="nav">
+        <div class="nlogo-wrap">
+            <img src="./logo.png" alt="VERTEX MEDIA" class="nlogo-img">
+            <span class="nlogo-text">VERTEX MEDIA</span>
+        </div>
+        <ul class="nlinks">
+            <li><a href="#about">دەربارەی مە</a></li>
+            <li><a href="#services">خزمەتگوزاری</a></li>
+            <!-- <li><a href="#work">کارێن مە</a></li> -->
+            <li><a href="#process">قۆناغێن کارکرنێ</a></li>
+            <li><a href="#cta" class="ncta">دەستپێکرنا پرۆژەیەکێ</a></li>
+        </ul>
+        <button class="ham" id="ham" aria-label="menu" onclick="toggleMob()">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hgrid"></div>
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="ring-wrap">
+            <div class="rring rr1"></div>
+            <div class="rring rr2"></div>
+            <div class="rring rr3"></div>
+            <div class="rring rr4"></div>
+        </div>
+        <div class="cube-wrap">
+            <div class="cube">
+                <div class="cface cf1"></div>
+                <div class="cface cf2"></div>
+                <div class="cface cf3"></div>
+                <div class="cface cf4"></div>
+                <div class="cface cf5"></div>
+                <div class="cface cf6"></div>
+            </div>
+        </div>
+        <div class="diamond-wrap">
+            <div class="diamond"></div>
+        </div>
+        <img src="./logo.png" alt="" class="hero-logo-big" aria-hidden="true">
+        <div class="cm cm-tl"></div>
+        <div class="cm cm-tr"></div>
+        <div class="cm cm-bl"></div>
+        <div class="cm cm-br"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="bdot"></div>
+                ئاژانسا داهێنانێ یا نایاب &nbsp;·&nbsp; دامەزراندن ٢٠٢٥
+            </div>
+            <img src="./logo.png" alt="VERTEX MEDIA" class="hero-logo-center">
+            <div class="hero-tagline">ئامادەکرن &nbsp;·&nbsp; ستراتیژی &nbsp;·&nbsp; نایابی</div>
+            <h1 class="hero-h1">
+                <span class="h1l1">VERTEX MEDIA</span>
+                <span class="h1l2">ڤێرتێکس مێدیا</span>
+                <span class="h1l3">جهێ بلندبوونا براندان</span>
+            </h1>
+            <p class="hero-desc">ئەم <em>ناسنامەیێن دجیتاڵی یێن ب هێز</em> ئاڤا دکەین — کو ل وێرێ ستراتیژیا دڕێژخایەن
+                دگەل <em>دیزاینا جیهانی</em> کۆم دبیت بۆ وان براندێن کو ڕازی نابن یێن ئاسایی بن.</p>
+            <div class="hero-btns">
+                <a href="#work" class="btn-gold">سەیرکرنا کارێن مە ↙</a>
+                <a href="#services" class="btn-ghost">دیتنا خزمەتگوزاریان</a>
+            </div>
+        </div>
+        <div class="hero-scroll"><span class="hst">بخوازە</span>
+            <div class="hsl"></div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="mq">
+        <div class="mq-track">
+            <div class="mqi">ناسنامەیا براندێ<span></span></div>
+            <div class="mqi">دیزاینا وێبێ<span></span></div>
+            <div class="mqi">ستراتیژیا دجیتاڵی<span></span></div>
+            <div class="mqi">مۆشن و 3D<span></span></div>
+            <div class="mqi">UI/UX دیزاین<span></span></div>
+            <div class="mqi">ئاراستەکرنا داهێنانێ<span></span></div>
+            <div class="mqi">سۆشیال مێدیا<span></span></div>
+            <div class="mqi">سیستمێن براندێ<span></span></div>
+            <div class="mqi">ناسنامەیا براندێ<span></span></div>
+            <div class="mqi">دیزاینا وێبێ<span></span></div>
+            <div class="mqi">ستراتیژیا دجیتاڵی<span></span></div>
+            <div class="mqi">مۆشن و 3D<span></span></div>
+            <div class="mqi">UI/UX دیزاین<span></span></div>
+            <div class="mqi">ئاراستەکرنا داهێنانێ<span></span></div>
+            <div class="mqi">سۆشیال مێدیا<span></span></div>
+            <div class="mqi">سیستمێن براندێ<span></span></div>
+        </div>
+    </div>
+
+    <div class="gsep"></div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="sec-in">
+            <div class="about-wrap">
+                <div class="about-left rv">
+                    <div class="abox-main">
+                        <img src="./logo.png" alt="VERTEX MEDIA" class="about-logo">
+                    </div>
+                    <div class="astat as2 rv d2">
+                        <div class="n">+٢٠٠</div>
+                        <div class="l">پرۆژەیێن هاتینە تەمامکرن</div>
+                        <div class="bar"></div>
+                    </div>
+                    <div class="astat as1 rv d3">
+                        <div class="n">%٩٨</div>
+                        <div class="l">ڕێژەیا ڕازیبوونێ</div>
+                        <div class="bar"></div>
+                    </div>
+                </div>
+                <div class="about-right rv d2">
+                    <div class="sl">ئەم کی نە</div>
+                    <h2 class="stitle">جهێ گەهشتنا<br> <span class="g">نایابیێ</span></h2>
+                    <p style="margin-top:22px">ئاژانسا <em>VERTEX MEDIA</em> ستۆدیۆیەکا داهێنانێ یا پێشکەفتییە، بۆ وان
+                        براندان هاتییە ئاواکرن یێن کو داواکاریێن جیاواز و نایاب دکەن.</p>
+                    <p>هەر پرۆژەیەک <em>دەلیڤەیەکە بۆ دیتنا پیڤەرەکێ نووی</em> یێ سەرکەفتنێ — کو مەبەستا مە ئەوە کو
+                        براندێ تە سەربکەڤیت.</p>
+                    <div class="apills">
+                        <div class="apill">هزرکرنا ستراتیژی</div>
+                        <div class="apill">جێبەجێکرنا بێ خەوش</div>
+                        <div class="apill">جوانکارییا نایاب</div>
+                        <div class="apill">گەهشتنا جیهانی</div>
+                        <div class="apill">ئەنجامێن دیار</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gsep"></div>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="svs-bg-txt">VERTEX</div>
+        <div class="sec-in">
+            <div class="svs-head rv">
+                <div class="sl">کارێ مە چییە</div>
+                <h2 class="stitle">خزمەتگوزاریێن <span class="g">مە</span></h2>
+                <p>چارەسەریێن داهێنانێ یێن هەمەلایەن بۆ بلندکرنا ئاستێ براندا تە ل هەر قۆناغەکێ دا.</p>
+            </div>
+            <div class="svs-grid">
+                <div class="sv rv d1">
+                    <div class="sv-num">٠١</div>
+                    <div class="sv-icon">◈</div>
+                    <div class="sv-name">ناسنامەیا براندێ</div>
+                    <p class="sv-desc">ئەم دیمەنەکێ داهێنەرانە بۆ تە ئاڤا دکەین، کو پێگەیێ تە د بازاڕی دا بلندتر لێ
+                        بکەت.</p>
+                    <div class="sv-arrow">↙</div>
+                </div>
+                <div class="sv rv d2">
+                    <div class="sv-num">٠٢</div>
+                    <div class="sv-icon">⬡</div>
+                    <div class="sv-name">دیزاین و گەشەپێدانا وێبێ</div>
+                    <p class="sv-desc">ئەزموونێن دجیتاڵی یێن خودان شیانێن بلند، کو تێدا دیزاین دگەل ئەندازیاریێ تێکەڵ
+                        دبیت.</p>
+                    <div class="sv-arrow">↙</div>
+                </div>
+                <div class="sv rv d3">
+                    <div class="sv-num">٠٣</div>
+                    <div class="sv-icon">◇</div>
+                    <div class="sv-name">ستراتیژیا دجیتاڵی</div>
+                    <p class="sv-desc">ستراتیژیێن پشتبەستن ل سەر داتایان بۆ کۆنترۆڵکرنا بازاڕی.</p>
+                    <div class="sv-arrow">↙</div>
+                </div>
+                <div class="sv rv d1">
+                    <div class="sv-num">٠٤</div>
+                    <div class="sv-icon">△</div>
+                    <div class="sv-name">مۆشن و سێ ڕەهەندی (3D)</div>
+                    <p class="sv-desc">دیزاینا مۆشن یا سینەمایی و وێناکرنا سێ ڕەهەندی یا سەرنجڕاکێش.</p>
+                    <div class="sv-arrow">↙</div>
+                </div>
+                <div class="sv rv d2">
+                    <div class="sv-num">٠٥</div>
+                    <div class="sv-icon">○</div>
+                    <div class="sv-name">سۆشیال مێدیا</div>
+                    <p class="sv-desc">سیستمێن ناوەڕۆکێ یێن تایبەت ب پلاتفۆرمان، بۆ ڕاکێشانا سەرنجا بینەری.</p>
+                    <div class="sv-arrow">↙</div>
+                </div>
+                <div class="sv rv d3">
+                    <div class="sv-num">٠٦</div>
+                    <div class="sv-icon">✦</div>
+                    <div class="sv-name">ئاراستەکرنا داهێنانێ</div>
+                    <p class="sv-desc">سەرکردایەتیا داهێنانێ ژ سەرەتا تا دوماهیێ بۆ کەمپین و پرۆژەیان.</p>
+                    <div class="sv-arrow">↙</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gsep"></div>
+
+    <!-- WORK -->
+    <!-- <section id="work">
+        <div class="sec-in">
+            <div class="work-head rv">
+                <div>
+                    <div class="sl">پۆرتفۆلیۆ</div>
+                    <h2 class="stitle">کارێن <span class="g">مە</span></h2>
+                </div>
+                <a href="#" class="btn-ghost" style="white-space:nowrap;flex-shrink:0">← هەمی پرۆژەیان</a>
+            </div>
+        </div>
+        <div style="padding:0 48px;max-width:1280px;margin:0 auto">
+            <div class="work-grid rv">
+                <div class="wi wi-1">
+                    <div class="wi-bg p1"></div>
+                    <div class="wi-info">
+                        <div class="wi-tag">ناسنامەیا براندێ · ٢٠٢٥</div>
+                        <div class="wi-name">Aurum Financial Group</div>
+                    </div>
+                    <div class="wi-ov"><i>↙</i><span>سەیرکرنا پرۆژەیێ</span></div>
+                </div>
+                <div class="wi">
+                    <div class="wi-bg p2"></div>
+                    <div class="wi-info">
+                        <div class="wi-tag">دیزاینا وێبێ · ٢٠٢٥</div>
+                        <div class="wi-name">Nova Luxury</div>
+                    </div>
+                    <div class="wi-ov"><i>↙</i><span>سەیرکرنا پرۆژەیێ</span></div>
+                </div>
+                <div class="wi">
+                    <div class="wi-bg p3"></div>
+                    <div class="wi-info">
+                        <div class="wi-tag">مۆشن · ٢٠٢٥</div>
+                        <div class="wi-name">Eclipse Studios</div>
+                    </div>
+                    <div class="wi-ov"><i>↙</i><span>سەیرکرنا پرۆژەیێ</span></div>
+                </div>
+                <div class="wi">
+                    <div class="wi-bg p4"></div>
+                    <div class="wi-info">
+                        <div class="wi-tag">براندا تەمامی · ٢٠٢٤</div>
+                        <div class="wi-name">Meridian Capital</div>
+                    </div>
+                    <div class="wi-ov"><i>↙</i><span>سەیرکرنا پرۆژەیێ</span></div>
+                </div>
+                <div class="wi">
+                    <div class="wi-bg p5"></div>
+                    <div class="wi-info">
+                        <div class="wi-tag">ستراتیژی · ٢٠٢٤</div>
+                        <div class="wi-name">Obsidian Tech</div>
+                    </div>
+                    <div class="wi-ov"><i>↙</i><span>سەیرکرنا پرۆژەیێ</span></div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- NUMBERS -->
+    <!-- <div id="numbers">
+        <div class="nums-wrap">
+            <div class="ni rv d1">
+                <div class="ni-n" data-t="200">0</div>
+                <div class="ni-l">پرۆژەیێن هاتینە ڕادەستکرن</div>
+            </div>
+            <div class="ni rv d2">
+                <div class="ni-n" data-t="50">0</div>
+                <div class="ni-l">کڕیارێن جیهانی</div>
+            </div>
+            <div class="ni rv d3">
+                <div class="ni-n" data-t="12">0</div>
+                <div class="ni-l">خەڵاتێن دیزاینێ</div>
+            </div>
+            <div class="ni rv d4">
+                <div class="ni-n" data-t="98">0</div>
+                <div class="ni-l">ڕێژەیا ڕازیبوونێ %</div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="gsep"></div>
+
+    <!-- PROCESS -->
+    <section id="process">
+        <div class="sec-in">
+            <div class="proc-head rv">
+                <div class="sl" style="justify-content:center">شێوازێ کارکرنا مە</div>
+                <h2 class="stitle" style="text-align:center">قۆناغێن <span class="g">کارێ مە</span></h2>
+                <p>میتۆدۆلۆژیەکا پەرەپێدایی کو ل سەر بنەمایێ سەدان پرۆژەیان هاتییە ئاواکرن.</p>
+            </div>
+            <div class="proc-steps">
+                <div class="proc-line"></div>
+                <div class="ps rv d1">
+                    <div class="ps-dot"><span class="ps-num">١</span></div>
+                    <div class="ps-title">دۆزینەوە و لێگەڕیان</div>
+                    <p class="ps-desc">ئەم خۆ ب تەمامی د ناخێ براند و ئارمانجێن تە دا نوقم دکەین.</p>
+                </div>
+                <div class="ps rv d2">
+                    <div class="ps-dot"><span class="ps-num">٢</span></div>
+                    <div class="ps-title">ستراتیژی</div>
+                    <p class="ps-desc">ژ ناخێ تێگەهشتنەکا کۆر، ئاراستەیەکێ ڕوون و کورتەیەکێ داهێنانێ دەرکەڤیت.</p>
+                </div>
+                <div class="ps rv d3">
+                    <div class="ps-dot"><span class="ps-num">٣</span></div>
+                    <div class="ps-title">دروستکرن</div>
+                    <p class="ps-desc">هەر پێکسڵەک ب کوالێتیەکا بلند و بێ سازش دهێتە دیزاینکرن.</p>
+                </div>
+                <div class="ps rv d4">
+                    <div class="ps-dot"><span class="ps-num">٤</span></div>
+                    <div class="ps-title">بەلاڤکرن و گەشەپێدان</div>
+                    <p class="ps-desc">ئەم کاران بەلاڤ دکەین، شیکاریێ بۆ دکەین، و بەردەوام باشتر لێ دکەین.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="gsep"></div>
+
+    <!-- TESTIMONIALS -->
+    <!-- <section id="testi">
+        <div class="sec-in">
+            <div class="testi-head rv">
+                <div class="sl">چیرۆکێن کڕیاران</div>
+                <h2 class="stitle">کا <span class="g">چ دبێژن</span></h2>
+            </div>
+            <div class="tgrid">
+                <div class="tc rv d1">
+                    <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <p class="tc-text">ڤێرتێکس ب تەمامی شێوازێ نیشاندانا براندا مە بۆ جیهانێ گۆهۆڕی. ڕێژەیا ڕاکێشانا
+                        کڕیاران پشتی دەستپێکرنێ ب ڕێژەیا ٦٠٪ بلند بوو.</p>
+                    <div class="tc-author">
+                        <div class="tc-av">ئک</div>
+                        <div>
+                            <div class="tc-name">ئەحمەد کەریمی</div>
+                            <div class="tc-role">ڕێڤەبەرێ جێبەجێکار · ئۆرۆم فینانشیاڵ</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tc rv d2">
+                    <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <p class="tc-text">وان د هەر پێنگاڤەکێ دا بەرەنگاریا بۆچوونێن مە کر و تشتەک پێشکەشی مە کر کو مە
+                        نەدزانی پێدڤییا مە پێ هەیە.</p>
+                    <div class="tc-author">
+                        <div class="tc-av">سر</div>
+                        <div>
+                            <div class="tc-name">سارە ڕەشید</div>
+                            <div class="tc-role">دامەزرێنەر · نۆڤا لۆکسۆری</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tc rv d3">
+                    <div class="tc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                    <p class="tc-text">کوالێتیەکا ل سەر ئاستێ جیهانی و هەڤپشکیەکا ڕاستەقینە. کارێ وان بوو مەزنترین خالیا
+                        مە یا سەرکەفتنێ.</p>
+                    <div class="tc-author">
+                        <div class="tc-av">مح</div>
+                        <div>
+                            <div class="tc-name">مالیک حەسەن</div>
+                            <div class="tc-role">ڕێڤەبەر · مێریدیان کاپیتاڵ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- CTA -->
+    <section id="cta">
+        <div class="cta-bg"></div>
+        <div class="cta-top"></div>
+        <div class="cta-bot"></div>
+        <div class="sec-in">
+            <div class="cta-inner rv">
+                <h2 class="cta-h">
+                    <span class="l1">ئامادەی بۆ</span>
+                    <span class="l2">بلندبوونێ؟</span>
+                </h2>
+                <p class="cta-sub">وەرە تشتەکێ ئاوا بکەین کو هەڤڕکێن تە چ تشتەکێ بۆ گۆتنێ نەبیت.</p>
+                <div class="cta-form">
+                    <input type="email" placeholder="your@company.com">
+                    <button type="button">دەستپێکرنا پرۆژەی</button>
+                </div>
+                <div class="cta-contacts">
+                    <span>پەیوەندی ڕاستەوخۆ:</span>
+                    <a href="mailto:hogiromer30@gmail.com">hogiromer30@gmail.com</a>
+                    <span>·</span>
+                    <a href="tel:+9647508368046" dir="ltr">+964 750 836 80 46 </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="foot-top">
+            <div class="foot-brand">
+                <img src="./logo.png" alt="VERTEX MEDIA" class="foot-logo-img">
+                <span class="foot-logo-txt">VERTEX MEDIA</span>
+                <p>ئاژانسا داهێنانێ یا نایاب بۆ دروستکرنا ناسنامەیێن براندێ یێن ژبیرنەچووی و ئەزموونێن دجیتاڵی بۆ
+                    کارگێڕیێن خودان ئامانج.</p>
+            </div>
+            <div class="foot-col">
+                <h4>خزمەتگوزاری</h4>
+                <ul>
+                    <li><a href="#">ناسنامەیا براندێ</a></li>
+                    <li><a href="#">دیزاینا وێبێ</a></li>
+                    <li><a href="#">ستراتیژیا دجیتاڵی</a></li>
+                    <li><a href="#">مۆشن و 3D</a></li>
+                    <li><a href="#">ئاراستەکرنا داهێنانێ</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h4>کۆمپانیا</h4>
+                <ul>
+                    <li><a href="#">دەربارەی مە</a></li>
+                    <!-- <li><a href="#">کارێن مە</a></li> -->
+                    <li><a href="#">قۆناغێن کارکرنێ</a></li>
+                    <li><a href="#">دەرفەتێن کار</a></li>
+                    <!-- <li><a href="#">بلۆگ</a></li> -->
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h4>پەیوەندی</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Behance</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Dribbble</a></li>
+                    <li><a href="#" dir="ltr">hello@vertexmedia.co</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="foot-bot">
+            <p class="foot-copy">© ٢٠٢٥ VERTEX MEDIA — هەمی ماف پاراستینە</p>
+            <div class="fsocials">
+                <a href="#" class="fso">in</a>
+                <a href="#" class="fso">ig</a>
+                <a href="#" class="fso">be</a>
+                <a href="#" class="fso">dr</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* CURSOR */
+        const cur = document.getElementById("cur"), cur2 = document.getElementById("cur2");
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + "px"; cur.style.top = my + "px" });
+        (function animR() { rx += (mx - rx) * .1; ry += (my - ry) * .1; cur2.style.left = rx + "px"; cur2.style.top = ry + "px"; requestAnimationFrame(animR) })();
+
+        /* NAV SCROLL */
+        window.addEventListener("scroll", () => { document.getElementById("nav").classList.toggle("stuck", scrollY > 70) });
+
+        /* HAMBURGER */
+        function toggleMob() {
+            const m = document.getElementById("mobMenu"), h = document.getElementById("ham");
+            m.classList.toggle("open"); h.classList.toggle("open");
+            document.body.style.overflow = m.classList.contains("open") ? "hidden" : "";
+        }
+        function closeMob() {
+            document.getElementById("mobMenu").classList.remove("open");
+            document.getElementById("ham").classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        /* PARTICLES */
+        const pc = document.getElementById("particles");
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement("div"); p.className = "par";
+            const x = Math.random() * 100, dur = 8 + Math.random() * 12, del = Math.random() * 20, sz = 1 + Math.random() * 1.5;
+            p.style.cssText = "left:" + x + "%;width:" + sz + "px;height:" + sz + "px;animation-duration:" + dur + "s;animation-delay:" + del + "s;opacity:0";
+            pc.appendChild(p);
+        }
+
+        /* REVEAL */
+        const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("on") }), { threshold: .08, rootMargin: "0px 0px -30px 0px" });
+        document.querySelectorAll(".rv").forEach(el => rvObs.observe(el));
+
+        /* COUNTERS */
+        const cntObs = new IntersectionObserver(es => es.forEach(e => {
+            if (!e.isIntersecting) return;
+            e.target.querySelectorAll("[data-t]").forEach(el => {
+                const t = +el.dataset.t; let c = 0; const step = t / 55;
+                const lbl = el.nextElementSibling.textContent;
+                const isP = lbl.includes("%");
+                const timer = setInterval(() => {
+                    c = Math.min(c + step, t);
+                    el.textContent = Math.floor(c) + (isP ? "" : "+");
+                    if (c >= t) { el.textContent = t + (isP ? "" : "+"); clearInterval(timer) }
+                }, 22);
+            });
+            cntObs.unobserve(e.target);
+        }), { threshold: .4 });
+        document.querySelectorAll("#numbers").forEach(el => cntObs.observe(el));
+
+        /* HERO PARALLAX */
+        const heroEl = document.getElementById("hero");
+        if (heroEl) {
+            heroEl.addEventListener("mousemove", e => {
+                const rw = document.querySelector(".ring-wrap");
+                if (!rw) return;
+                const rx2 = (e.clientX / window.innerWidth - .5) * 18;
+                const ry2 = (e.clientY / window.innerHeight - .5) * 18;
+                rw.style.transform = "translate(-50%,-50%) rotateX(" + (ry2 * .25) + "deg) rotateY(" + (rx2 * .25) + "deg)";
+            });
+        }
+    </script>
+</body>
+
+</html>
